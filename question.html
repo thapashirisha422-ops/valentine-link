@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💘</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .box {
+      background: white;
+      border-radius: 18px;
+      padding: 28px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 26px;
+    }
+
+    .yes {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      background: #ff4d6d;
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .no {
+      position: absolute;
+      left: 50%;
+      top: 70%;
+      transform: translateX(-50%);
+      padding: 12px 18px;
+      font-size: 16px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f1f1;
+      font-weight: 700;
+      cursor: pointer;
+      animation: spin 0.45s linear infinite;
+      transition: left 0.2s ease, top 0.2s ease;
+    }
+
+    @keyframes spin {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to   { transform: translateX(-50%) rotate(360deg); }
+    }
+
+    .result {
+      font-size: 22px;
+      font-weight: 900;
+      margin-top: 20px;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 14px;
+      animation: fall 2.2s linear forwards;
+      z-index: 9999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box" id="card">
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <button class="yes" id="yesBtn" onclick="yes()">Yes ❤️</button>
+    <button class="no" id="noBtn" onclick="no()">No 💔</button>
+  </div>
+
+  <!-- Simple pop sound (no external file needed) -->
+  <audio id="popSound">
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAA/////w==" type="audio/wav">
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const box = document.getElementById("card");
+    const pop = document.getElementById("popSound");
+
+    let dodgeCount = 0;
+
+    function maybeMoveNo() {
+      // Moves only sometimes → catchable
+      if (Math.random() < 0.6) {
+        const rect = box.getBoundingClientRect();
+        const x = Math.random() * (rect.width - 70);
+        const y = Math.random() * (rect.height - 90);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        dodgeCount++;
+      }
+    }
+
+    noBtn.addEventListener("mouseover", maybeMoveNo);
+    noBtn.addEventListener("touchstart", maybeMoveNo);
+
+    function yes() {
+      pop.play();
+      box.innerHTML = `
+        <h1>Will you be my Valentine? 💘</h1>
+        <div class="result">Love you maya 💖</div>
+      `;
+      confettiBoom();
+    }
+
+    function no() {
+      box.innerHTML = `
+        <h1>Will you be my Valentine? 💘</h1>
+        <div class="result">I hate u 😤 and so does Tilli</div>
+      `;
+    }
+
+    function confettiBoom() {
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = `hsl(${Math.random() * 360},100%,60%)`;
+        c.style.animationDuration = 1.8 + Math.random() * 1.2 + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
